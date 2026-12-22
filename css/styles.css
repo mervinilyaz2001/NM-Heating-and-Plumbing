@@ -179,6 +179,14 @@ footer p:first-of-type{font-weight:700}
 .bar{display:none}
 
 @media(max-width:1120px){header nav{display:none}}
+@media(min-width:821px) and (max-width:1200px){
+  .stage{padding-block:24px 32px}
+  .stage .card{width:43vw;padding:22px 24px 26px;gap:7px;margin-left:calc(var(--gut) * -.4)}
+  .stage .card p{font-size:15.5px;line-height:1.5}
+  .stage h3{font-size:clamp(26px,2.9vw,34px)}
+  .stage h4{font-size:15.5px;margin-top:5px}
+  .stage .actions{margin-top:8px}
+}
 @media(max-width:1000px){
   .weeks{grid-template-columns:repeat(6,minmax(0,1fr))}.weeks li{grid-column:span 2}.weeks li:nth-child(n+4){grid-column:span 3}
   .weeks li:nth-child(n+4) svg{width:72%}
