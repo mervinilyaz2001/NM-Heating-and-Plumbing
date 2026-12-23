@@ -2,10 +2,11 @@
 
 Needs   pip install bpy
         hdr/hdri-apartment.exr beside this file (from the npm package @pmndrs/assets, CC0)
-        frank.ttf beside this file (assets/fonts/libre-franklin.woff2 at weight 600, saved as TTF)
+        frank.ttf beside this file (Libre Franklin at weight 600, saved as TTF; only used for the small numbers on dials)
 Use     VIEW=wide|tall|job OUT=folder python scenes.py WIDTH SAMPLES drip glug bang rumble hiss click silence quiet cylinder
         tall exists for drip and quiet; cylinder is a job picture only
 """
+# On the site: drip=tap, glug=radiator, bang=pipes, rumble=boiler, hiss=toilet, click=thermostat, silence=fuseboard, quiet=bath
 import bpy,sys,math,random,json,os
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
