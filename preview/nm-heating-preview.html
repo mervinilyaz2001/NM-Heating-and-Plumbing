@@ -54,7 +54,6 @@ img,svg{display:block;max-width:100%}
 .btn.pink{--b:var(--pink);--s:#c96478}
 .actions{display:flex;flex-wrap:wrap;gap:16px}
 
-.preview-bar{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
 
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:12px var(--gut);background:var(--paper)}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font:400 21px/1.05 var(--head)}
@@ -273,7 +272,6 @@ footer p:first-of-type{font-weight:700}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<aside class="preview-bar" id="previewBar" aria-label="Preview" hidden>Preview of the new NM website. Not live yet.</aside>
 
 <header class="top">
   <a class="brand" href="#main">
@@ -566,10 +564,9 @@ footer p:first-of-type{font-weight:700}
    and no made-up details. Confirm everything in TODO.md before launch.
    ========================================================================== */
 window.SITE = {
-  /* Preview: shows the thin bar at the top, and the "text us" button shows
-     a note instead of opening the visitor's messages. Both false at launch. */
+  /* While this is true, the "text us" button shows a note instead of opening
+     the visitor's messages. Set it to false at launch. */
   previewMode: true,
-  previewBar: true,
 
   phoneDisplay: "087 681 1414",
   phoneIntl: "+353876811414",
@@ -597,7 +594,6 @@ window.IMG={"bang-sq":"data:image/webp;base64,UklGRh6FAABXRUJQVlA4WAoAAAAgAAAAgw
   const src = n => IMG[n] || `assets/img/${n}.webp`;
 
   /* ---- settings ---- */
-  $('#previewBar').hidden = !S.previewBar;
   $$('[data-tel]').forEach(a => {
     a.href = 'tel:' + S.phoneIntl;
     a.innerHTML = a.innerHTML.replace('087 681 1414', S.phoneDisplay);

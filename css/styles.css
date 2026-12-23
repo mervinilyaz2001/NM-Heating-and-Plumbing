@@ -31,7 +31,6 @@ img,svg{display:block;max-width:100%}
 .btn.pink{--b:var(--pink);--s:#c96478}
 .actions{display:flex;flex-wrap:wrap;gap:16px}
 
-.preview-bar{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
 
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:12px var(--gut);background:var(--paper)}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font:400 21px/1.05 var(--head)}

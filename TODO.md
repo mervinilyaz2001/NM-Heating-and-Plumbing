@@ -35,7 +35,7 @@ Keep these only if they're true:
 
 ## Launch
 
-- [ ] `previewMode` and `previewBar` to `false` in `js/config.js`
+- [ ] `previewMode` to `false` in `js/config.js`
 - [ ] Take the `robots` noindex line out of `index.html`
 - [ ] If it gets its own domain, change the `mervinilyaz.com` addresses in `index.html`
 - [ ] Test the text button on an iPhone and an Android

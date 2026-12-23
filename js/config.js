@@ -5,10 +5,9 @@
    and no made-up details. Confirm everything in TODO.md before launch.
    ========================================================================== */
 window.SITE = {
-  /* Preview: shows the thin bar at the top, and the "text us" button shows
-     a note instead of opening the visitor's messages. Both false at launch. */
+  /* While this is true, the "text us" button shows a note instead of opening
+     the visitor's messages. Set it to false at launch. */
   previewMode: true,
-  previewBar: true,
 
   phoneDisplay: "087 681 1414",
   phoneIntl: "+353876811414",

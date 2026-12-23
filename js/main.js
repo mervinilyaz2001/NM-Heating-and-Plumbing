@@ -7,7 +7,6 @@
   const src = n => IMG[n] || `assets/img/${n}.webp`;
 
   /* ---- settings ---- */
-  $('#previewBar').hidden = !S.previewBar;
   $$('[data-tel]').forEach(a => {
     a.href = 'tel:' + S.phoneIntl;
     a.innerHTML = a.innerHTML.replace('087 681 1414', S.phoneDisplay);
