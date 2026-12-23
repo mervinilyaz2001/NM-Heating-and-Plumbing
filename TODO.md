@@ -30,7 +30,7 @@ Keep these only if they're true:
 
 ## Would make it better
 
-- [ ] Photos of them, the van and a few real jobs. The pictures on the site are 3D renders, not their work.
+- [ ] Photos of them, the van and a few real jobs. The pictures on the site are 3D renders, not photos and not their work. They look real, so don't caption them as jobs.
 - [ ] Google reviews, copied word for word. None were found.
 
 ## Launch

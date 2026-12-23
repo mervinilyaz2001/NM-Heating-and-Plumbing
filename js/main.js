@@ -1,5 +1,5 @@
 /* NM Heating & Plumbing. No libraries. Sections: settings, sounds, hero tap,
-   noise picker, ceiling stains, jobs picture, map, text builder, mobile bar. */
+   noise picker, sound wave, jobs picture, map, text builder, mobile bar. */
 (() => {
   const S = window.SITE, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -17,7 +17,7 @@
   if (extras) { $('#extras').textContent = extras; $('#extras').hidden = false; }
 
   /* ---- sounds: all made in the browser, no audio files ---- */
-  let ac, out;
+  let ac, out, ear;
   const audio = () => {
     if (!ac) {
       ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -27,6 +27,7 @@
       wet.buffer = buf; const wg = ac.createGain(); wg.gain.value = .32;       // a small tiled bathroom
       const comp = ac.createDynamicsCompressor();
       out.connect(comp); out.connect(wet); wet.connect(wg); wg.connect(comp); comp.connect(ac.destination);
+      ear = ac.createAnalyser(); ear.fftSize = 2048; ear.smoothingTimeConstant = 0; comp.connect(ear);
     }
     if (ac.state === 'suspended') ac.resume();
     return ac.currentTime + .04;
@@ -48,22 +49,35 @@
   const mute = () => { if (bus) { bus.gain.setTargetAtTime(0, ac.currentTime, .03); } };
   const play = n => { const t = audio(); mute(); bus = ac.createGain(); bus.connect(out); return SOUND[n](t); };
 
-  /* ---- hero: place the drop and the tap button on the picture ---- */
+  /* ---- hero: the falling drop is a strip of rendered frames, laid exactly over the picture ---- */
   const hero = $('#hero'), drop = $('.drop'), off = $('.turnoff');
+  const PIC = {                     // picture size, drop area (x, y, w, h as fractions), tap button (x, y)
+    wide: { w: 1840, h: 1035, d: [.5297, .63042, .06256, .32238], b: [.845, .47] },
+    tall: { w: 860, h: 2000, d: [.24976, .79213, .1035, .12673], b: [.62, .925] }
+  };
+  const FRAMES = 13, STEP = [[1, 260], [2, 260], [3, 240], [4, 220], [5, 200], [6, 90], [7, 28], [8, 28], [9, 28], [10, 28], [11, 28], [12, 28], [0, 0]];
+  let view;
   const place = () => {
-    const W = hero.clientWidth, H = hero.clientHeight, tall = innerWidth <= 820;
-    const [iw, ih, sx, sy, hx, hy, f] = tall ? [860, 2365, .2643, .7508, .66, .722, .0167] : [1920, 1080, .6695, .507, .885, .345, .035];
-    const k = Math.max(W / iw, H / ih), ox = tall ? (W - iw * k) / 2 : W - iw * k, oy = tall ? H - ih * k : (H - ih * k) / 2;
-    drop.style.left = ox + iw * k * sx + 'px'; drop.style.top = oy + ih * k * sy + 'px'; drop.style.setProperty('--fall', ih * k * f + 'px');
-    off.style.left = ox + iw * k * hx + 'px'; off.style.top = oy + ih * k * hy + 'px';
+    const W = hero.clientWidth, H = hero.clientHeight, tall = innerWidth <= 820, v = PIC[tall ? 'tall' : 'wide'];
+    const k = Math.max(W / v.w, H / v.h), ox = tall ? (W - v.w * k) / 2 : W - v.w * k, oy = tall ? H - v.h * k : (H - v.h * k) / 2;
+    const [x, y, w, h] = v.d, dw = v.w * k * w, dh = v.h * k * h;
+    Object.assign(drop.style, { left: ox + v.w * k * x + 'px', top: oy + v.h * k * y + 'px', width: dw + 'px', height: dh + 'px', backgroundSize: `${dw * FRAMES}px ${dh}px` });
+    off.style.left = Math.min(ox + v.w * k * v.b[0], W - off.offsetWidth - 20) + 'px'; off.style.top = oy + v.h * k * v.b[1] + 'px';
+    const n = tall ? 'drop-tall' : 'drop-wide';
+    if (n !== view && !calm) { view = n; drop.style.backgroundImage = `url("${src(n)}")`; }
   };
   place(); addEventListener('resize', place); addEventListener('load', place);
-  const dropNow = () => { drop.classList.remove('go'); void drop.offsetWidth; drop.classList.add('go'); };
-  if (!calm) { setTimeout(dropNow, 700); setInterval(dropNow, 2800); }
+  let falling;
+  const dropNow = () => {
+    clearTimeout(falling);
+    const go = i => { drop.style.backgroundPosition = `${-STEP[i][0] * drop.clientWidth}px 0`; if (STEP[i + 1]) falling = setTimeout(go, STEP[i][1], i + 1); };
+    go(0);
+  };
+  if (!calm) { dropNow(); setInterval(() => document.hidden || dropNow(), 3200); }
   const LINES = ['Still dripping.', 'Tighter?', 'Still dripping.', 'Mind, you’ll break it.'];
   let turns = 0;
   $('#turnoff').addEventListener('click', e => {
-    play('drip'); dropNow();
+    play('drip');
     if (turns < LINES.length) e.currentTarget.textContent = LINES[turns++];
     else { off.innerHTML = `<a href="tel:${S.phoneIntl}">Right. Ring ${S.phoneDisplay}</a>`; off.firstChild.focus({ preventScroll: true }); }
   });
@@ -71,6 +85,23 @@
   /* ---- noise picker ---- */
   const stage = $('#stage'), shots = $('#shots'), tabs = $$('.tabs button'), arts = $$('.stage .card'), playBtn = $('#play'), playTxt = $('#play span');
   let now, timer;
+  const wave = $('#wave'), pen = wave.getContext('2d'), buf = new Float32Array(2048);
+  let raf;
+  /* the line under the picture is the sound itself: loudest slice of each moment, newest on the right */
+  const trail = [];
+  const draw = () => {
+    const r = Math.min(devicePixelRatio || 1, 2), w = wave.clientWidth, h = wave.clientHeight;
+    if (wave.width !== Math.round(w * r)) { wave.width = Math.round(w * r); wave.height = Math.round(h * r); }
+    const n = Math.ceil(w / 4), mid = h / 2;
+    pen.setTransform(r, 0, 0, r, 0, 0); pen.clearRect(0, 0, w, h); pen.fillStyle = 'rgba(255,255,255,.8)';
+    while (trail.length > n) trail.shift();
+    for (let i = 0; i < n; i++) { const v = trail[trail.length - n + i] || 0, a = Math.max(.5, v * mid * .92); pen.fillRect(i * 4, mid - a, 1.5, a * 2); }
+  };
+  const listen = () => {
+    ear.getFloatTimeDomainData(buf); const part = 512;
+    for (let i = 0; i < 2048; i += part) { let m = 0; for (let j = i; j < i + part; j++) m = Math.max(m, Math.abs(buf[j])); trail.push(Math.min(1, m * 1.25)); }
+    draw(); raf = stage.classList.contains('playing') || trail.some(v => v > .01) ? requestAnimationFrame(listen) : 0;
+  };
   const small = matchMedia('(max-width:820px)');
   const shot = n => {
     let im = shots.querySelector(`[data-s="${n}"]`);
@@ -79,8 +110,8 @@
   };
   const hush = () => { clearTimeout(timer); stage.classList.remove('playing'); playTxt.textContent = now === 'silence' ? 'Play nothing' : 'Play it again'; };
   const sound = () => {
-    hush(); void stage.offsetWidth;
-    const len = play(now); stage.classList.add('playing');
+    hush(); trail.length = 0; void stage.offsetWidth;
+    const len = play(now); stage.classList.add('playing'); if (!raf) raf = requestAnimationFrame(listen);
     playTxt.textContent = now === 'silence' ? 'Listen…' : 'Playing';
     timer = setTimeout(() => { hush(); if (now === 'silence') playTxt.textContent = 'That was it'; }, len * 1000);
   };
@@ -104,19 +135,8 @@
   playBtn.addEventListener('click', sound);
   arts.forEach(a => { a.hidden = a.dataset.n !== 'glug'; });
   stage.dataset.n = 'glug';
-  new IntersectionObserver((en, ob) => { if (en.some(e => e.isIntersecting)) { ob.disconnect(); if (!now) pick('glug', false); setTimeout(() => tabs.forEach(t => shot(t.dataset.n)), 900); } }, { rootMargin: '700px' }).observe(stage);
-
-  /* ---- ceiling stains, ending in Kerry ---- */
-  const KERRY = [[-9.37,52.57],[-9.67,52.51],[-9.93,52.41],[-9.83,52.38],[-9.86,52.28],[-9.77,52.25],[-9.92,52.23],[-10.03,52.31],[-10.16,52.29],[-10.25,52.28],[-10.36,52.23],[-10.46,52.17],[-10.45,52.10],[-10.27,52.12],[-9.98,52.12],[-9.76,52.15],[-9.98,52.07],[-10.10,52.03],[-10.30,51.97],[-10.40,51.91],[-10.34,51.79],[-10.17,51.82],[-10.13,51.74],[-9.90,51.81],[-9.60,51.87],[-9.90,51.76],[-9.82,51.72],[-9.62,51.77],[-9.45,51.84],[-9.30,51.90],[-9.20,51.98],[-9.12,52.05],[-9.19,52.10],[-9.25,52.20],[-9.17,52.27],[-9.30,52.36],[-9.35,52.45],[-9.33,52.54]]
-    .map(([x, y]) => [100 + (x + 9.79) * 135, 100 - (y - 52.145) * 220]);
-  const blob = (r, n, j, s) => Array.from({ length: n }, (_, i) => { const a = i / n * 6.283, q = r * (1 + j * Math.sin(a * 3 + s) + j * .6 * Math.sin(a * 5 + s * 2)); return [100 + q * Math.cos(a), 100 + q * .9 * Math.sin(a)]; });
-  const curve = (p, k = 6) => p.map((b, i) => { const a = p[(i - 1 + p.length) % p.length], c = p[(i + 1) % p.length], d = p[(i + 2) % p.length]; return `${i ? '' : `M${b[0].toFixed(1)} ${b[1].toFixed(1)}`}C${(b[0] + (c[0] - a[0]) / k).toFixed(1)} ${(b[1] + (c[1] - a[1]) / k).toFixed(1)} ${(c[0] - (d[0] - b[0]) / k).toFixed(1)} ${(c[1] - (d[1] - b[1]) / k).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`; }).join('') + 'Z';
-  $$('.weeks svg').forEach((v, i) => {
-    const p = [blob(5, 8, .08, 1), blob(15, 10, .1, 2), blob(34, 12, .09, 5.1), blob(58, 14, .11, .6), KERRY][i], d = curve(p, i === 4 ? 9 : 6);
-    v.innerHTML = `<defs><radialGradient id="st${i}"><stop offset="0" stop-color="#b98a4a" stop-opacity=".2"/><stop offset=".7" stop-color="#b07a35" stop-opacity=".38"/><stop offset="1" stop-color="#94591d" stop-opacity=".6"/></radialGradient><clipPath id="cp${i}"><path d="${d}"/></clipPath></defs>
-      <path d="${d}" fill="url(#st${i})" stroke="#8a4f17" stroke-opacity=".75" stroke-width="${i < 2 ? 1.4 : 2.6}" stroke-linejoin="round"/>
-      ${i > 1 ? `<g clip-path="url(#cp${i})"><path d="${d}" fill="none" stroke="#a5672a" stroke-opacity=".45" stroke-width="1.6" transform="translate(100 100) scale(.82) translate(-100 -100)"/><path d="${d}" fill="#8a4f17" fill-opacity=".12" transform="translate(${100 + i} 104) scale(.5) translate(-100 -100)"/></g>` : ''}`;
-  });
+  new IntersectionObserver((en, ob) => { if (en.some(e => e.isIntersecting)) { ob.disconnect(); if (!now) pick('glug', false); draw(); setTimeout(() => tabs.forEach(t => shot(t.dataset.n)), 900); } }, { rootMargin: '700px' }).observe(stage);
+  addEventListener('resize', draw);
 
   /* ---- jobs: the picture follows the row you're on ---- */
   const jobImg = $('#jobImg');
@@ -128,8 +148,8 @@
   $('#map').innerHTML = [200, 150, 100, 50].map(r => `<circle class="r" r="${r}"/>`).join('')
     + '<circle class="w" r="200"/><circle class="w" r="200"/><circle class="w" r="200"/>'
     + [[100, '10 km'], [150, '15 km']].map(([r, t]) => `<text class="k" x="${r * .707}" y="${r * .707 + 4}" text-anchor="middle">${t}</text>`).join('')
-    + TOWNS.map(([n, x, y, p]) => { const [dx, dy, an] = LAB[p]; return `<circle cx="${x * 10}" cy="${-y * 10}" r="5" fill="#33101b"/><text x="${x * 10 + dx}" y="${-y * 10 + dy}" text-anchor="${an}">${n}</text>`; }).join('')
-    + '<circle r="13" fill="#f6a5b4" stroke="#33101b" stroke-width="4"/><text class="m" x="-20" y="8" text-anchor="end">Mallow</text>';
+    + TOWNS.map(([n, x, y, p]) => { const [dx, dy, an] = LAB[p]; return `<circle cx="${x * 10}" cy="${-y * 10}" r="3.5" class="t"/><text x="${x * 10 + dx}" y="${-y * 10 + dy}" text-anchor="${an}">${n}</text>`; }).join('')
+    + '<circle r="7" class="h"/><text class="m" x="-14" y="8" text-anchor="end">Mallow</text>';
 
   /* ---- text builder: writes a text on the visitor's own phone, stores nothing ---- */
   const form = $('#job'), val = s => $(s).value.trim();
