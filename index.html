@@ -101,7 +101,7 @@
 <section class="glance" aria-label="At a glance">
   <ul class="wrap">
     <li><b class="cold">Water</b>Leaks, burst pipes, taps, toilets, showers, bathrooms</li>
-    <li><b class="warm">Heat</b>Boilers, radiators, power flushing, hot water</li>
+    <li><b class="warm">Heat</b>Boilers, cookers, radiators, power flushing, hot water</li>
     <li><b>Where</b>Mallow and the towns around it</li>
   </ul>
 </section>
@@ -272,16 +272,17 @@
 <section class="flush" id="flush">
   <div class="wrap flush-grid">
     <div class="flush-text">
-      <h2>Hot at the edges, <em>cold in the middle?</em></h2>
-      <p class="big">Radiators rust on the inside. The rust turns to black sludge, settles along the bottom, and the hot water has to go around it.</p>
-      <p class="big">A power flush washes it out of the whole system. Drag it across and see.</p>
+      <h2>Cold spots? <em>Slow to heat up?</em></h2>
+      <p class="big">That’s sludge. Radiators rust on the inside, the rust settles along the bottom, and the hot water can’t get through. You’re paying for heat you’re not getting.</p>
+      <p class="big">Neil’s <b>Magna Powerflush</b> cleans out the whole heating system. Drag the line across and see.</p>
       <ul>
-        <li>Radiators that heat up all over</li>
-        <li>A house that warms up faster</li>
-        <li>Less oil or gas burned to do it</li>
+        <li>No more cold spots</li>
+        <li>A heating system that works the way it should</li>
+        <li>Smaller fuel bills</li>
+        <li>Less chance of a breakdown</li>
       </ul>
       <div class="actions">
-        <a class="btn hot" href="tel:+353876811414" data-tel><svg><use href="#i-phone"/></svg><span>Ring 087 681 1414</span></a>
+        <a class="btn hot" href="tel:+353876811414" data-tel><svg><use href="#i-phone"/></svg><span>Ring Neil 087 681 1414</span></a>
         <a class="btn line" href="#text" id="askFlush">Text for a price<svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -289,9 +290,28 @@
       <img src="assets/img/flush-before.webp" alt="A radiator cut open. Black sludge is piled along the bottom and the middle is cold." width="1600" height="1000" loading="lazy">
       <img class="ba-after" src="assets/img/flush-after.webp" alt="The same radiator after a power flush. The sludge is gone and it’s hot all over." width="1600" height="1000" loading="lazy">
       <canvas id="flow" aria-hidden="true"></canvas>
-      <b class="tag tag-before" aria-hidden="true">Before</b><b class="tag tag-after" aria-hidden="true">After</b>
+      <b class="tag tag-before">Before: only 50%</b><b class="tag tag-after">After: 95–100%</b>
       <input type="range" id="wash" min="0" max="100" step="0.5" value="56" aria-label="Drag to compare before and after a power flush" aria-valuetext="44% flushed">
       <i class="ba-line" aria-hidden="true"><svg><use href="#i-drag"/></svg></i>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="offer" id="healthcheck">
+      <div class="offer-free">
+        <h3>Free boiler service included</h3>
+        <p>The boiler does all the work, so it has to be right. A serviced boiler burns less fuel, and it gets checked for carbon monoxide.</p>
+      </div>
+      <div class="offer-check">
+        <h3>Book your heating health check</h3>
+        <p>The whole heating system looked over, with a boiler efficiency test to show how much of your fuel is turning into heat.</p>
+        <a href="#text" id="askCheck">Text to book it</a>
+      </div>
+      <div class="offer-ring">
+        <p>Ring Neil</p>
+        <a href="tel:+353876811414" data-tel>087 681 1414</a>
+        <a href="tel:+3532247219" data-land>022 47219</a>
+        <p class="refs">References available. Just ask.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -303,10 +323,10 @@
       <p>Small jobs, big jobs, and the one you’ve been putting off since the summer.</p>
     </div>
     <div class="cards">
-      <article class="wide"><img src="assets/img/boiler-tall.webp" alt="" width="800" height="1000" loading="lazy" style="object-position:50% 40%"><div><h3>Boilers</h3><p>Serviced, repaired and replaced. Have it serviced once a year, before the cold. Leave it till January and you’re in the queue with half the county.</p>
-        <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>Yearly service and safety checks</li><li>Boilers that won’t light, cut out or lose pressure</li><li>Timers and thermostats</li><li>A new boiler when the old one costs more than it’s worth</li></ul></details></div></article>
+      <article class="wide"><img src="assets/img/boiler-tall.webp" alt="" width="800" height="1000" loading="lazy" style="object-position:50% 40%"><div><h3>Boilers and cookers</h3><p>Oil boilers and cookers cleaned, serviced and repaired. Have it done once a year, before the cold. Leave it till January and you’re in the queue with half the county.</p>
+        <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>Yearly clean and service</li><li>Boiler efficiency test</li><li>Boilers that won’t light, cut out or lose pressure</li><li>Timers and thermostats</li><li>A new boiler when the old one costs more than it’s worth</li></ul></details></div></article>
       <article><img src="assets/img/flush-before.webp" alt="" width="1600" height="1000" loading="lazy" style="object-position:42% 70%"><div><h3>Power flushing</h3><p>For radiators that are cold in the middle, slow to heat, or full of black water.</p>
-        <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>The whole system washed through</li><li>Sludge and rust flushed out</li><li>Every radiator checked for cold spots after</li></ul></details></div></article>
+        <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>The whole system washed through</li><li>Free boiler service included</li><li>Sludge and rust flushed out</li><li>Every radiator checked for cold spots after</li></ul></details></div></article>
       <article><img src="assets/img/radiator.webp" alt="" width="1840" height="1035" loading="lazy" style="object-position:75% 40%"><div><h3>Radiators</h3><p>New ones, moved ones, and the one in the back bedroom that never got hot.</p>
         <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>Cold spots, stuck valves and leaks</li><li>Radiators added, moved or swapped</li><li>Balancing, so they all heat up</li><li>Bleeding, and finding where the air gets in</li></ul></details></div></article>
       <article><img src="assets/img/pipes.webp" alt="" width="1840" height="1035" loading="lazy" style="object-position:80% 40%"><div><h3>Leaks and burst pipes</h3><p>Found, stopped and fixed. Turn off the stopcock first, then ring.</p>
@@ -391,7 +411,7 @@
       <details open><summary>Is this an emergency?<svg><use href="#i-plus"/></svg></summary><p>Water coming through a ceiling, or anywhere near the electrics: yes. Turn off the stopcock, stay away from the switches and ring. A dripping tap: no, but don’t leave it for months.</p></details>
       <details><summary>What will it cost?<svg><use href="#i-plus"/></svg></summary><p>That depends on what’s wrong. Ring and describe it, and ask for a price before anything starts. That’s good advice whoever you ring.</p></details>
       <details><summary>Does it matter if I’m on oil or gas?<svg><use href="#i-plus"/></svg></summary><p>Tell us which when you ring. In Ireland only a Registered Gas Installer is allowed to work on gas in your home, so ask to see the RGI card, no matter who’s at the door.<span id="rgi" hidden></span></p></details>
-      <details><summary>When should I get the boiler serviced?<svg><use href="#i-plus"/></svg></summary><p>Once a year, and late summer is the best time. You won’t be thinking about it, and neither will anyone else. That’s the point.</p></details>
+      <details><summary>When should I get the boiler serviced?<svg><use href="#i-plus"/></svg></summary><p>Once a year, and late summer is the best time. You won’t be thinking about it, and neither will anyone else. That’s the point. If you’re getting a <a href="#flush">power flush</a>, the boiler service is included.</p></details>
       <details><summary>What should I have ready when I ring?<svg><use href="#i-plus"/></svg></summary><p>Where it is, when it started, and whether you’re on oil or gas. If it’s the boiler, the make and any light or code that’s showing. If it’s making a noise, go on, do the noise. Everyone does.</p></details>
       <details><summary>I rent. Who do I ring?<svg><use href="#i-plus"/></svg></summary><p>Your landlord first, because repairs to the heating and plumbing are normally theirs to look after. If it’s a burst pipe, turn off the stopcock before you ring anyone.</p></details>
     </div>

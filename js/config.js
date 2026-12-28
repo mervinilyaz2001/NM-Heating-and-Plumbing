@@ -12,6 +12,10 @@ window.SITE = {
   phoneDisplay: "087 681 1414",
   phoneIntl: "+353876811414",
 
+  /* From the owner's ad. Leave both empty ("") to hide the landline. */
+  landlineDisplay: "022 47219",
+  landlineIntl: "+3532247219",
+
   whatsapp: "353876811414", // the owner uses WhatsApp on this number
   email: "",         // none found
   facebook: "",      // none we could confirm

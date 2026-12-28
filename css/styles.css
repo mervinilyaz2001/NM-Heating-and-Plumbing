@@ -139,6 +139,17 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .flush ul{display:grid;gap:9px;margin-bottom:8px}
 .flush li{position:relative;padding-left:26px;font-weight:600}
 .flush li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:4px;border-radius:2px;background:var(--glow)}
+.flush .big b{color:#fff}
+.offer{display:grid;grid-template-columns:1.1fr 1.25fr 1fr;margin-top:clamp(36px,4vw,60px);border-radius:var(--r);overflow:hidden;scroll-margin-top:92px}
+.offer>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:32px 32px 30px}
+.offer h3{font-weight:900;font-size:clamp(26px,2.2vw,31px)}
+.offer-free{background:var(--hot)}
+.offer-check{background:#fff;color:var(--ink)}
+.offer-check a{margin-top:auto;padding:4px 0;font-weight:700;color:var(--blue)}
+.offer-ring{background:var(--blue)}
+.offer-ring p:first-child{font-weight:700;font-size:18px}
+.offer-ring a{font:900 clamp(30px,2.7vw,38px)/1.05 var(--head);letter-spacing:-.03em;text-decoration:none;white-space:nowrap}.offer-ring a:hover{text-decoration:underline}
+.offer-ring .refs{margin-top:auto;font-size:16px}
 .ba{--cut:56%;position:relative;border-radius:var(--r);overflow:hidden;box-shadow:0 40px 70px -34px #000c;aspect-ratio:1.6;user-select:none;-webkit-user-select:none}
 .ba img,.ba canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba-after{clip-path:inset(0 0 0 var(--cut))}
@@ -283,7 +294,7 @@ footer nav a{padding:8px 0;font-weight:600;font-size:16px;text-decoration:none}f
 }
 @media(max-width:960px){
   .flush-text{display:contents}.flush-grid{gap:20px}.ba{order:1;margin-block:6px}.flush ul,.flush .actions{order:2;position:relative;z-index:1}
-  .head,.check,.leave-grid,.flush-grid,.know-grid,.area-grid,.q-grid,.text-grid,.quotes{grid-template-columns:minmax(0,1fr)}
+  .head,.check,.leave-grid,.flush-grid,.know-grid,.area-grid,.q-grid,.text-grid,.quotes,.offer{grid-template-columns:minmax(0,1fr)}
   .steps ol{grid-template-columns:1fr 1fr;gap:44px 0}
   .fridge{width:min(100%,460px);justify-self:center}
 }
@@ -309,6 +320,8 @@ footer nav a{padding:8px 0;font-weight:600;font-size:16px;text-decoration:none}f
 @media(max-width:600px){
   .hero .actions .btn,.flush .actions .btn{flex:1 1 100%}
   .quotes figure{padding:26px 24px 24px}
+  .tag{top:10px;padding:5px 11px;font-size:13.5px}.tag-before{left:10px}.tag-after{right:10px}
+  .offer>div{padding:28px 24px 26px}
   .cards{grid-template-columns:minmax(0,1fr)}
   .cards .wide{grid-column:auto;display:flex}.cards .wide>img{height:210px;min-height:0}
   .picks{gap:8px}.picks button{padding:10px 12px;font-size:15.5px}

@@ -15,7 +15,7 @@ Done 22 December 2026 from search results. The directory pages couldn't be opene
 
 Seen on: [Irish-Pages](https://irish-pages.ie/listing/ireland/mallow/plumber/nm-heating-plumbing-services), [Cybo](https://www.cybo.com/IE/buttevant/plumbing-installation-and-repair/?p=2), [Locally Irish](https://locallyirish.ie/plumbing/cork).
 
-**Google page:** [NM Heating & Plumbing Services](https://www.google.com/maps/search/?api=1&query=NM+Heating+%26+Plumbing+Services+Mallow+Co.+Cork). Its photos are two old ads for "NMS Heating Services, Castlemagner", with a drawing of a radiator before and after a power flush. The power flush section on the site is a new version of that drawing. The ads also mention oil boilers and cookers, a heating health check and a free boiler service.
+**Google page:** [NM Heating & Plumbing Services](https://www.google.com/maps/search/?api=1&query=NM+Heating+%26+Plumbing+Services+Mallow+Co.+Cork). Its photos are two old ads for "NMS Heating Services, Castlemagner", with a drawing of a radiator before and after a power flush. The power flush section on the site is a new version of that drawing. Neil then sent one of them himself and asked for it to be on the site before he commits. The ads also mention oil boilers and cookers, a heating health check and a free boiler service.
 
 **Address:** one search summary gave 4 William O'Brien St, Mallow. A second search found nothing to support it. Left off.
 

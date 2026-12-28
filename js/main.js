@@ -12,6 +12,7 @@
     a.href = 'tel:' + S.phoneIntl;
     if ('tel' in a.dataset) a.innerHTML = a.innerHTML.replace('087 681 1414', S.phoneDisplay);
   });
+  $$('[data-land]').forEach(a => { a.hidden = !S.landlineIntl; a.href = 'tel:' + S.landlineIntl; a.textContent = S.landlineDisplay; });
   $$('[data-num]').forEach(b => { b.textContent = S.phoneDisplay; });
   $$('[data-rating]').forEach(b => { b.textContent = S.googleRating; });
   $$('[data-count]').forEach(b => { b.textContent = S.googleCount; });
@@ -166,7 +167,7 @@
 
   /* ---- problem checker ---- */
   const SAYS = { burst: 'We’ve a burst pipe.', ceiling: 'There’s a stain on the ceiling.', sink: 'There’s a leak under the sink.', tap: 'A tap won’t stop dripping.', toilet: 'The toilet won’t stop running.', pipes: 'The pipes are banging.', shower: 'The shower’s only a dribble.', noheat: 'There’s no heat at all.', nohot: 'There’s no hot water.', coldtop: 'A radiator is cold at the top.', coldbottom: 'A radiator is cold at the bottom.', light: 'The boiler won’t light.', rumble: 'The boiler is rumbling.', drop: 'The boiler keeps losing pressure.' };
-  const HEAT = ['noheat', 'nohot', 'coldtop', 'coldbottom', 'light', 'rumble', 'drop', 'flush', 'service'];
+  const HEAT = ['noheat', 'nohot', 'coldtop', 'coldbottom', 'light', 'rumble', 'drop', 'flush', 'check', 'service'];
   const tabs = $$('.picks button'), sheets = $('#sheets'), pages = $$('.sheet');
   sheets.insertAdjacentHTML('afterbegin', '<div class="shot"><canvas aria-hidden="true"></canvas><button class="hear" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></button></div>');
   const shot = $('.shot'), hear = $('.hear'), wave = $('.shot canvas'), pen = wave.getContext('2d'), buf = new Float32Array(2048), trail = [];
@@ -262,8 +263,8 @@
   $('#print').addEventListener('click', () => print());
 
   /* ---- area: km east and north of Mallow, as the crow flies ---- */
-  const TOWNS = [['Dromahane', -3, -3.6, 'r'], ['Ballyclogh', -6.9, 3, 'a'], ['Mourneabbey', .8, -7.6, 'r'], ['Killavullen', 8.6, .9, 'r'], ['Lombardstown', -9.3, -2, 'b', 1], ['Doneraile', 3.9, 8.7, 'r'], ['Buttevant', -2, 10.3, 'l'], ['Castletownroche', 12.2, 3.7, 'a'], ['Banteer', -17.2, -1.1, 'l'], ['Kanturk', -18.1, 4.1, 'a'], ['Liscarroll', -10.6, 13.4, 'l'], ['Churchtown', -5.9, 14.9, 'a', 1], ['Kildorrery', 15, 11.8, 'a'], ['Glanworth', 19.9, 5.3, 'r', 1], ['Charleville', -2.6, 24, 'r', 1], ['Fermoy', 25.3, 0, 'a', 1], ['Newmarket', -24.2, 8.5, 'a', 1], ['Millstreet', -28.4, -8.8, 'a', 1], ['Blarney', 5.5, -22.9, 'r', 1]];
-  const LAB = { r: [10, 4.5, 'start'], l: [-10, 4.5, 'end'], a: [0, -11, 'middle'], b: [0, 21, 'middle'] }, K = 8;
+  const TOWNS = [['Dromahane', -3, -3.6, 'r'], ['Ballyclogh', -6.9, 3, 'r', 1], ['Castlemagner', -12.6, 3, 'e'], ['Mourneabbey', .8, -7.6, 'r'], ['Killavullen', 8.6, .9, 'r'], ['Lombardstown', -9.3, -2, 'b', 1], ['Doneraile', 3.9, 8.7, 'r'], ['Buttevant', -2, 10.3, 'l'], ['Castletownroche', 12.2, 3.7, 'a'], ['Banteer', -17.2, -1.1, 'l'], ['Kanturk', -18.1, 4.1, 'l'], ['Liscarroll', -10.6, 13.4, 'l'], ['Churchtown', -5.9, 14.9, 'a', 1], ['Kildorrery', 15, 11.8, 'a'], ['Glanworth', 19.9, 5.3, 'r', 1], ['Charleville', -2.6, 24, 'r', 1], ['Fermoy', 25.3, 0, 'a', 1], ['Newmarket', -24.2, 8.5, 'a', 1], ['Millstreet', -28.4, -8.8, 'a', 1], ['Blarney', 5.5, -22.9, 'r', 1]];
+  const LAB = { r: [10, 4.5, 'start'], l: [-10, 4.5, 'end'], a: [0, -11, 'middle'], b: [0, 21, 'middle'], e: [-14, -11, 'start'] }, K = 8;
   $('#map').innerHTML = [25, 20, 10].map(r => `<circle class="r" r="${r * K}"/>`).join('')
     + [[10, '10 km'], [20, '20 km']].map(([r, t]) => `<text class="k" x="${-r * K * .574}" y="${r * K * .819 + 4}" text-anchor="middle">${t}</text>`).join('')
     + '<line class="ln" x1="0" y1="0" x2="0" y2="0"/>'
@@ -280,8 +281,8 @@
 
   /* ---- text builder: writes a text on the visitor's own phone, stores nothing ---- */
   const form = $('#job'), val = s => $(s).value.trim();
-  $('#chips').innerHTML = [...tabs.map(t => [t.dataset.k, t.textContent]).sort((a, b) => HEAT.includes(a[0]) - HEAT.includes(b[0])), ['flush', 'Power flush'], ['service', 'Boiler service'], ['price', 'A price for a job']].map(([k, l]) => `<label><input type="radio" name="k" value="${k}"><span>${l}</span></label>`).join('');
-  Object.assign(SAYS, { flush: 'I’d like a price for a power flush.', service: 'I’d like to get the boiler serviced.', price: 'I’d like a price for a job.' });
+  $('#chips').innerHTML = [...tabs.map(t => [t.dataset.k, t.textContent]).sort((a, b) => HEAT.includes(a[0]) - HEAT.includes(b[0])), ['flush', 'Power flush'], ['check', 'Heating health check'], ['service', 'Boiler service'], ['price', 'A price for a job']].map(([k, l]) => `<label><input type="radio" name="k" value="${k}"><span>${l}</span></label>`).join('');
+  Object.assign(SAYS, { flush: 'I’d like a price for a power flush.', check: 'I’d like to book a heating health check.', service: 'I’d like to get the boiler serviced.', price: 'I’d like a price for a job.' });
   const message = () => {
     const k = form.elements.k.value, fuel = HEAT.includes(k) && form.elements.fuel.value, name = val('#name'), where = val('#where'); let more = val('#more');
     if (more) { more = more[0].toUpperCase() + more.slice(1); if (!/[.!?…]$/.test(more)) more += '.'; }
@@ -300,6 +301,7 @@
   const choose = k => { $(`#chips input[value="${k}"]`).checked = true; mute(); update(); };
   $('#sendThis').addEventListener('click', () => choose(now));
   $('#askFlush').addEventListener('click', () => choose('flush'));
+  $('#askCheck').addEventListener('click', () => choose('check'));
   update();
 
   /* ---- menu, and the phone bar once the top is gone ---- */
