@@ -45,6 +45,7 @@
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17v.2"/></symbol>
   <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4.5 4V16H4z"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +55,9 @@
     <a class="brand" href="#main"><img src="assets/favicon.svg" alt="NM" width="44" height="44"><span>Heating &amp; Plumbing<small>Mallow, Co. Cork</small></span></a>
     <nav id="nav" aria-label="Main">
       <a href="#wrong">What’s wrong?</a>
+      <a href="#flush">Power flushing</a>
       <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
       <a href="#stopcock">Your stopcock</a>
       <a href="#area">Area</a>
       <a href="#questions">Questions</a>
@@ -75,6 +78,7 @@
       <a class="btn hot" href="tel:+353876811414" data-tel><svg><use href="#i-phone"/></svg><span>Ring 087 681 1414</span></a>
       <a class="btn line" href="#text">Tell us what’s wrong<svg><use href="#i-arrow"/></svg></a>
     </div>
+    <a class="hero-rate" href="#reviews"><i class="stars" aria-hidden="true"></i><span><b data-rating>5.0</b> from <span data-count>4</span> reviews on Google</span></a>
   </div>
   <div class="rig" id="rig">
     <div class="rig-in">
@@ -97,7 +101,7 @@
 <section class="glance" aria-label="At a glance">
   <ul class="wrap">
     <li><b class="cold">Water</b>Leaks, burst pipes, taps, toilets, showers, bathrooms</li>
-    <li><b class="warm">Heat</b>Boilers, radiators, cylinders, hot water</li>
+    <li><b class="warm">Heat</b>Boilers, radiators, power flushing, hot water</li>
     <li><b>Where</b>Mallow and the towns around it</li>
   </ul>
 </section>
@@ -214,7 +218,7 @@
           <dl>
             <div><dt>Usually</dt><dd>Sludge. Rust and dirt settle at the bottom over the years and the hot water goes over the top of them.</dd></div>
             <div><dt>Right now</dt><dd>Feel the rest of them. If it’s one, it’s that radiator. If it’s most of them, it’s the whole system.</dd></div>
-            <div class="ring"><dt>When to ring</dt><dd>Any time before the cold. Radiators can be taken off and flushed, but you won’t want that done in January.</dd></div>
+            <div class="ring"><dt>When to ring</dt><dd>Any time. If it’s most of them, ask about a <a href="#flush">power flush</a>. It washes the sludge out of the whole system in one go.</dd></div>
           </dl>
         </div>
         <div class="sheet" data-k="light" data-img="thermostat" data-pos="85% 35%" data-sound="click">
@@ -265,6 +269,33 @@
   </div>
 </section>
 
+<section class="flush" id="flush">
+  <div class="wrap flush-grid">
+    <div class="flush-text">
+      <h2>Hot at the edges, <em>cold in the middle?</em></h2>
+      <p class="big">Radiators rust on the inside. The rust turns to black sludge, settles along the bottom, and the hot water has to go around it.</p>
+      <p class="big">A power flush washes it out of the whole system. Drag it across and see.</p>
+      <ul>
+        <li>Radiators that heat up all over</li>
+        <li>A house that warms up faster</li>
+        <li>Less oil or gas burned to do it</li>
+      </ul>
+      <div class="actions">
+        <a class="btn hot" href="tel:+353876811414" data-tel><svg><use href="#i-phone"/></svg><span>Ring 087 681 1414</span></a>
+        <a class="btn line" href="#text" id="askFlush">Text for a price<svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="ba" id="ba">
+      <img src="assets/img/flush-before.webp" alt="A radiator cut open. Black sludge is piled along the bottom and the middle is cold." width="1600" height="1000" loading="lazy">
+      <img class="ba-after" src="assets/img/flush-after.webp" alt="The same radiator after a power flush. The sludge is gone and it’s hot all over." width="1600" height="1000" loading="lazy">
+      <canvas id="flow" aria-hidden="true"></canvas>
+      <b class="tag tag-before" aria-hidden="true">Before</b><b class="tag tag-after" aria-hidden="true">After</b>
+      <input type="range" id="wash" min="0" max="100" step="0.5" value="56" aria-label="Drag to compare before and after a power flush" aria-valuetext="44% flushed">
+      <i class="ba-line" aria-hidden="true"><svg><use href="#i-drag"/></svg></i>
+    </div>
+  </div>
+</section>
+
 <section class="services" id="services">
   <div class="wrap">
     <div class="head">
@@ -274,15 +305,17 @@
     <div class="cards">
       <article class="wide"><img src="assets/img/boiler-tall.webp" alt="" width="800" height="1000" loading="lazy" style="object-position:50% 40%"><div><h3>Boilers</h3><p>Serviced, repaired and replaced. Have it serviced once a year, before the cold. Leave it till January and you’re in the queue with half the county.</p>
         <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>Yearly service and safety checks</li><li>Boilers that won’t light, cut out or lose pressure</li><li>Timers and thermostats</li><li>A new boiler when the old one costs more than it’s worth</li></ul></details></div></article>
+      <article><img src="assets/img/flush-before.webp" alt="" width="1600" height="1000" loading="lazy" style="object-position:42% 70%"><div><h3>Power flushing</h3><p>For radiators that are cold in the middle, slow to heat, or full of black water.</p>
+        <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>The whole system washed through</li><li>Sludge and rust flushed out</li><li>Every radiator checked for cold spots after</li></ul></details></div></article>
+      <article><img src="assets/img/radiator.webp" alt="" width="1840" height="1035" loading="lazy" style="object-position:75% 40%"><div><h3>Radiators</h3><p>New ones, moved ones, and the one in the back bedroom that never got hot.</p>
+        <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>Cold spots, stuck valves and leaks</li><li>Radiators added, moved or swapped</li><li>Balancing, so they all heat up</li><li>Bleeding, and finding where the air gets in</li></ul></details></div></article>
       <article><img src="assets/img/pipes.webp" alt="" width="1840" height="1035" loading="lazy" style="object-position:80% 40%"><div><h3>Leaks and burst pipes</h3><p>Found, stopped and fixed. Turn off the stopcock first, then ring.</p>
         <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>Burst and frozen pipes</li><li>Damp patches and stained ceilings</li><li>Leaks under sinks, baths and showers</li><li>Stopcocks that won’t turn</li></ul></details></div></article>
-      <article><img src="assets/img/radiator.webp" alt="" width="1840" height="1035" loading="lazy" style="object-position:75% 40%"><div><h3>Radiators</h3><p>New ones, moved ones, and the one in the back bedroom that never got hot.</p>
-        <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>Cold spots, stuck valves and leaks</li><li>Radiators added, moved or swapped</li><li>Balancing, so they all heat up</li><li>Sludge flushed out</li></ul></details></div></article>
       <article><img src="assets/img/cylinder.webp" alt="" width="800" height="1000" loading="lazy" style="object-position:50% 55%"><div><h3>Hot water</h3><p>Cylinders, pumps and immersions. No one should be standing in a towel waiting on the immersion.</p>
         <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>Water that’s cold, slow or runs out</li><li>Immersions and cylinders</li><li>Pumps and valves</li></ul></details></div></article>
       <article><img src="assets/img/tap.webp" alt="" width="1840" height="1035" loading="lazy" style="object-position:80% 40%"><div><h3>Taps, toilets and showers</h3><p>Fixed if they can be fixed. Swapped if they can’t.</p>
         <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>Drips, stiff taps and new taps</li><li>Toilets that run, leak or won’t flush</li><li>Showers and shower pumps</li><li>Washing machines and dishwashers plumbed in</li></ul></details></div></article>
-      <article class="wide flip"><img src="assets/img/bath-tall.webp" alt="" width="800" height="1000" loading="lazy" style="object-position:60% 60%"><div><h3>Bathrooms</h3><p>The plumbing for a new one. If the avocado suite is finally going, it had a good run.</p>
+      <article><img src="assets/img/bath-tall.webp" alt="" width="800" height="1000" loading="lazy" style="object-position:60% 60%"><div><h3>Bathrooms</h3><p>The plumbing for a new one. If the avocado suite is finally going, it had a good run.</p>
         <details><summary>What’s involved<svg><use href="#i-plus"/></svg></summary><ul><li>Old suite out, new one in</li><li>Baths, showers, toilets and basins</li><li>Pipes moved to where you want them</li><li>Heated towel rails</li></ul></details></div></article>
     </div>
   </div>
@@ -297,6 +330,20 @@
       <li><h3>We come out and look</h3><p>Then you’ll know what’s wrong and what it needs, in plain English. Ask for the price before anything starts.</p></li>
       <li><h3>It’s fixed</h3><p>You turn the telly back up and forget all about us. That’s the idea.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="head">
+      <h2>These two <em>didn’t forget.</em></h2>
+      <p class="rate"><b data-rating>5.0</b><span><i class="stars" aria-hidden="true"></i>from <span data-count>4</span> reviews on Google</span></p>
+    </div>
+    <div class="quotes">
+      <figure><i class="stars" role="img" aria-label="5 out of 5 stars"></i><blockquote>Helped us out at extremely short notice! Thank you! He knows his stuff and gave very good advice.</blockquote><figcaption><b>Kathryn Moffat</b>Google review</figcaption></figure>
+      <figure><i class="stars" role="img" aria-label="5 out of 5 stars"></i><blockquote>I have used NM heating and plumbing on 2 different occasions. Excellent workmanship. Extremely knowledgeable. A pleasure to deal with and gets the job done. Highly recommended.</blockquote><figcaption><b>Derrick Olivier</b>Google review</figcaption></figure>
+    </div>
+    <p><a class="btn dark" data-google href="https://www.google.com/maps/search/?api=1&amp;query=NM+Heating+%26+Plumbing+Services+Mallow+Co.+Cork" target="_blank" rel="noopener">See them on Google<svg><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -391,7 +438,7 @@
   <div class="wrap">
     <div><a class="brand" href="#main"><img src="assets/favicon.svg" alt="NM" width="44" height="44"><span>Heating &amp; Plumbing<small>Mallow, Co. Cork</small></span></a></div>
     <p class="foot-ring"><span>Too much water? Not enough heat?</span><a href="tel:+353876811414" data-tel>087 681 1414</a></p>
-    <nav aria-label="Footer"><a href="#wrong">What’s wrong?</a><a href="#services">Services</a><a href="#stopcock">Your stopcock</a><a href="#area">Area</a><a href="#questions">Questions</a><a href="#text">Text us</a></nav>
+    <nav aria-label="Footer"><a href="#wrong">What’s wrong?</a><a href="#flush">Power flushing</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#stopcock">Your stopcock</a><a href="#area">Area</a><a href="#questions">Questions</a><a href="#text">Text us</a></nav>
     <p class="foot-small">&copy; 2026 NM Heating &amp; Plumbing Services. The advice here is general. If you’re not sure, ring. Smell gas? 1800 20 50 50, day or night.</p>
   </div>
 </footer>

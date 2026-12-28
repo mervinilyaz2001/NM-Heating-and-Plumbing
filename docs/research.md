@@ -10,9 +10,12 @@ Done 22 December 2026 from search results. The directory pages couldn't be opene
 | Phone | 087 681 1414 |
 | Town | Mallow, Co. Cork |
 | Trade | Listed as "Plumber" |
-| Website, reviews, email, hours, RGI number | None found |
+| Google | 5.0 from 4 reviews, open 24 hours, no website added (checked 28 December 2026) |
+| Website, email, RGI number | None found |
 
 Seen on: [Irish-Pages](https://irish-pages.ie/listing/ireland/mallow/plumber/nm-heating-plumbing-services), [Cybo](https://www.cybo.com/IE/buttevant/plumbing-installation-and-repair/?p=2), [Locally Irish](https://locallyirish.ie/plumbing/cork).
+
+**Google page:** [NM Heating & Plumbing Services](https://www.google.com/maps/search/?api=1&query=NM+Heating+%26+Plumbing+Services+Mallow+Co.+Cork). Its photos are two old ads for "NMS Heating Services, Castlemagner", with a drawing of a radiator before and after a power flush. The power flush section on the site is a new version of that drawing. The ads also mention oil boilers and cookers, a heating health check and a free boiler service.
 
 **Address:** one search summary gave 4 William O'Brien St, Mallow. A second search found nothing to support it. Left off.
 

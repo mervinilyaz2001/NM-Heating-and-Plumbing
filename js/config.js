@@ -12,10 +12,13 @@ window.SITE = {
   phoneDisplay: "087 681 1414",
   phoneIntl: "+353876811414",
 
-  whatsapp: "",      // e.g. "353876811414" once we know the number is on WhatsApp
+  whatsapp: "353876811414", // the owner uses WhatsApp on this number
   email: "",         // none found
   facebook: "",      // none we could confirm
-  googleReviews: "", // link to the Google profile
+  /* Copy these from the Google page whenever a new review comes in. */
+  googleRating: "5.0",
+  googleCount: 4,
+  googleUrl: "https://www.google.com/maps/search/?api=1&query=NM+Heating+%26+Plumbing+Services+Mallow+Co.+Cork",
 
   hours: "",         // e.g. "Mon to Fri, 8am to 6pm"
   rgiNumber: "",     // Registered Gas Installer number, if they have one

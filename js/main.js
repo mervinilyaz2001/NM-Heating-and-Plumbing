@@ -1,5 +1,5 @@
 /* NM Heating & Plumbing. No libraries.
-   In order: settings, sounds, stopcock, problem checker, ceiling, fridge card, area, text builder, menu and bar. */
+   In order: settings, sounds, stopcock, problem checker, power flush, ceiling, fridge card, area, text builder, menu and bar. */
 (() => {
   const S = window.SITE, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,6 +13,9 @@
     if ('tel' in a.dataset) a.innerHTML = a.innerHTML.replace('087 681 1414', S.phoneDisplay);
   });
   $$('[data-num]').forEach(b => { b.textContent = S.phoneDisplay; });
+  $$('[data-rating]').forEach(b => { b.textContent = S.googleRating; });
+  $$('[data-count]').forEach(b => { b.textContent = S.googleCount; });
+  $$('[data-google]').forEach(a => { a.href = S.googleUrl; });
   if (S.hours) { $('#hours').textContent = S.hours; $('#hours').hidden = false; }
   if (S.rgiNumber) { $('#rgi').textContent = ` Ours is RGI ${S.rgiNumber}.`; $('#rgi').hidden = false; }
   const extras = [S.insured && 'Fully insured', S.freeQuotes && 'Free quotes'].filter(Boolean).join(' · ');
@@ -163,7 +166,7 @@
 
   /* ---- problem checker ---- */
   const SAYS = { burst: 'We’ve a burst pipe.', ceiling: 'There’s a stain on the ceiling.', sink: 'There’s a leak under the sink.', tap: 'A tap won’t stop dripping.', toilet: 'The toilet won’t stop running.', pipes: 'The pipes are banging.', shower: 'The shower’s only a dribble.', noheat: 'There’s no heat at all.', nohot: 'There’s no hot water.', coldtop: 'A radiator is cold at the top.', coldbottom: 'A radiator is cold at the bottom.', light: 'The boiler won’t light.', rumble: 'The boiler is rumbling.', drop: 'The boiler keeps losing pressure.' };
-  const HEAT = ['noheat', 'nohot', 'coldtop', 'coldbottom', 'light', 'rumble', 'drop', 'service'];
+  const HEAT = ['noheat', 'nohot', 'coldtop', 'coldbottom', 'light', 'rumble', 'drop', 'flush', 'service'];
   const tabs = $$('.picks button'), sheets = $('#sheets'), pages = $$('.sheet');
   sheets.insertAdjacentHTML('afterbegin', '<div class="shot"><canvas aria-hidden="true"></canvas><button class="hear" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></button></div>');
   const shot = $('.shot'), hear = $('.hear'), wave = $('.shot canvas'), pen = wave.getContext('2d'), buf = new Float32Array(2048), trail = [];
@@ -203,6 +206,47 @@
   new IntersectionObserver((en, ob) => { if (en.some(e => e.isIntersecting)) { ob.disconnect(); seenShots = true; paint(pages.find(p => p.dataset.k === now)); line(); } }, { rootMargin: '600px' }).observe(sheets);
   addEventListener('resize', line);
 
+  /* ---- power flush: drag from before to after. Bubbles show where the water can get through ---- */
+  const PIPE = { x0: .124, x1: .876, top: .187, bot: .673, first: .1472, gap: .1008 };  // printed by tools/flush.py
+  const ba = $('#ba'), wash = $('#wash'), flowCan = $('#flow'), fg = flowCan.getContext('2d'), beads = [];
+  let fw = 0, fh = 0, fNear = false, fLast = 0;
+  const col = i => PIPE.first + PIPE.gap * i;
+  // up one of the left columns, over the top, down one of the right. Before the flush only the outer ones are open.
+  const route = clean => {
+    const a = clean ? Math.random() * 4 | 0 : 0, b = clean ? 4 + (Math.random() * 4 | 0) : 7, j = () => (Math.random() - .5) * PIPE.gap * .34, up = col(a) + j(), dn = col(b) + j(), t = PIPE.top + j() * .8, y = PIPE.bot + j() * .8;
+    return [[PIPE.x0, y], [up, y], [up, t], [dn, t], [dn, y], [PIPE.x1, y]];
+  };
+  for (let i = 0; i < 90; i++) beads.push({ clean: i < 60, s: Math.random(), v: .8 + Math.random() * .4, r: .5 + Math.random() * .8 });
+  const spot = (p, s) => {            // s is a share of the whole route
+    const L = p.slice(1).map((q, i) => Math.hypot((q[0] - p[i][0]) * 1.6, q[1] - p[i][1])), T = L.reduce((a, b) => a + b); let d = s * T, i = 0;
+    while (i < L.length - 1 && d > L[i]) d -= L[i++];
+    const k = Math.min(1, d / L[i]); return [p[i][0] + (p[i + 1][0] - p[i][0]) * k, p[i][1] + (p[i + 1][1] - p[i][1]) * k];
+  };
+  const drawFlow = dt => {
+    const r = Math.min(devicePixelRatio || 1, 2), w = flowCan.clientWidth, h = flowCan.clientHeight, cut = wash.value / 100 * w;
+    if (w !== fw || h !== fh) { fw = w; fh = h; flowCan.width = Math.round(w * r); flowCan.height = Math.round(h * r); }
+    fg.setTransform(r, 0, 0, r, 0, 0); fg.clearRect(0, 0, w, h); fg.fillStyle = 'rgba(255,244,228,.8)'; fg.beginPath();
+    for (const b of beads) {
+      if (!b.p) b.p = route(b.clean);
+      b.s += dt * b.v * (b.clean ? .2 : .085); if (b.s >= 1) { b.s = 0; b.p = route(b.clean); }
+      const [x, y] = spot(b.p, b.s), X = x * w, Y = y * h; if (X >= cut !== b.clean) continue;
+      const rad = b.r * w / 420; fg.moveTo(X + rad, Y); fg.arc(X, Y, rad, 0, 7);
+    }
+    fg.fill();
+  };
+  const flowTick = t => { if (!fNear || document.hidden) { fLast = 0; return; } drawFlow(fLast ? Math.min(.05, (t - fLast) / 1000) : 0); fLast = t; requestAnimationFrame(flowTick); };
+  const setWash = () => { const v = +wash.value; ba.style.setProperty('--cut', v + '%'); wash.setAttribute('aria-valuetext', v > 97 ? 'Before the flush' : v < 3 ? 'After the flush' : `${Math.round(100 - v)}% flushed`); if (calm) drawFlow(0); };
+  let shown = calm;                    // the first time it comes into view it washes itself halfway, to show it moves
+  wash.addEventListener('input', () => { shown = true; setWash(); }); setWash();
+  const demo = () => {
+    if (shown) return; shown = true; let touched = false; const t0 = performance.now(), stop = () => { touched = true; };
+    ['pointerdown', 'keydown'].forEach(n => wash.addEventListener(n, stop, { once: true }));
+    const go = t => { if (touched) return; const k = clamp((t - t0 - 500) / 1500, 0, 1), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2; wash.value = 100 - 44 * e; setWash(); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go);
+  };
+  new IntersectionObserver((en, ob) => { if (en.some(e => e.isIntersecting)) { ob.disconnect(); demo(); } }, { threshold: .55 }).observe(ba);
+  const flowWake = () => { if (fNear && !calm && !fLast && !document.hidden) requestAnimationFrame(flowTick); };
+  new IntersectionObserver(([e]) => { fNear = e.isIntersecting; if (calm) drawFlow(0); flowWake(); }).observe(ba); document.addEventListener('visibilitychange', flowWake);
+
   /* ---- the ceiling, left ---- */
   const LEFT = [['Night one', 'A mark the size of a coin. You’ll look at it at the weekend.'], ['Week one', 'The weekend was busy.'], ['Week three', 'You’ve stopped seeing it. Visitors haven’t.'], ['Month two', '“Was that mark always there?”'], ['Month five', 'It’s the shape of Kerry and the plaster’s gone soft. A small job in the bathroom is now a big job in the sitting room.']];
   const weeks = $('#weeks'), spots = $('#spots');
@@ -236,8 +280,8 @@
 
   /* ---- text builder: writes a text on the visitor's own phone, stores nothing ---- */
   const form = $('#job'), val = s => $(s).value.trim();
-  $('#chips').innerHTML = [...tabs.map(t => [t.dataset.k, t.textContent]).sort((a, b) => HEAT.includes(a[0]) - HEAT.includes(b[0])), ['service', 'Boiler service'], ['price', 'A price for a job']].map(([k, l]) => `<label><input type="radio" name="k" value="${k}"><span>${l}</span></label>`).join('');
-  Object.assign(SAYS, { service: 'I’d like to get the boiler serviced.', price: 'I’d like a price for a job.' });
+  $('#chips').innerHTML = [...tabs.map(t => [t.dataset.k, t.textContent]).sort((a, b) => HEAT.includes(a[0]) - HEAT.includes(b[0])), ['flush', 'Power flush'], ['service', 'Boiler service'], ['price', 'A price for a job']].map(([k, l]) => `<label><input type="radio" name="k" value="${k}"><span>${l}</span></label>`).join('');
+  Object.assign(SAYS, { flush: 'I’d like a price for a power flush.', service: 'I’d like to get the boiler serviced.', price: 'I’d like a price for a job.' });
   const message = () => {
     const k = form.elements.k.value, fuel = HEAT.includes(k) && form.elements.fuel.value, name = val('#name'), where = val('#where'); let more = val('#more');
     if (more) { more = more[0].toUpperCase() + more.slice(1); if (!/[.!?…]$/.test(more)) more += '.'; }
@@ -251,9 +295,11 @@
   };
   form.addEventListener('input', update);
   form.addEventListener('submit', e => e.preventDefault());
-  $$('#send,#wa').forEach(a => a.addEventListener('click', e => { if (S.previewMode) { e.preventDefault(); $('#note').textContent = 'This is a preview, so nothing was sent. On the live site this opens your phone with the text ready to go.'; } }));
+  $$('#send,#wa').forEach(a => a.addEventListener('click', e => { if (S.previewMode) { e.preventDefault(); $('#note').textContent = 'This is a preview, so nothing was sent. Once the site is launched, this opens your phone with the message ready to go.'; } }));
   $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(message()); $('#note').textContent = 'Copied. Paste it into a text to ' + S.phoneDisplay + '.'; } catch { $('#note').textContent = 'Press and hold the blue message to copy it.'; } });
-  $('#sendThis').addEventListener('click', () => { const r = $(`#chips input[value="${now}"]`); r.checked = true; mute(); update(); });
+  const choose = k => { $(`#chips input[value="${k}"]`).checked = true; mute(); update(); };
+  $('#sendThis').addEventListener('click', () => choose(now));
+  $('#askFlush').addEventListener('click', () => choose('flush'));
   update();
 
   /* ---- menu, and the phone bar once the top is gone ---- */

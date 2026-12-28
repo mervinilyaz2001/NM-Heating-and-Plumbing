@@ -9,23 +9,26 @@ Website for NM Heating & Plumbing Services, Mallow, Co. Cork.
 1. **Too much water? Not enough heat? Ring NM.** Copper pipes on a blue wall with a leak spraying out of a joint. Turn the brass stopcock (drag it, use the arrow keys, or press "Turn it for me") and the water dies away and the gauge drops to zero.
 2. **What's it doing on you?** Problem checker. Seven water problems, seven heat problems. Each has what it usually is, what you can do right now and when to ring. Five of them have a sound you can play.
 3. **You'll get used to it. That's the trouble.** Drag from night one to month five and watch a ceiling stain grow into the shape of Kerry.
-4. **If water runs through it, ring NM.** Six services with "What's involved".
-5. **What happens when you ring.** Four steps along a copper pipe.
-6. **Do you know where yours is?** Where to look for your stopcock, and a card with the emergency numbers to print and stick on the fridge.
-7. **How far are you from Mallow?** Type a town, see it on the map.
-8. **Fair questions.**
-9. **Can't talk? Text it.** Writes a text on the visitor's own phone. Nothing is sent to or stored by the site.
+4. **Hot at the edges, cold in the middle?** Power flushing. A radiator cut open, with a line you drag from before to after. Based on the drawing in the owner's own newspaper ads.
+5. **If water runs through it, ring NM.** Seven services with "What's involved".
+6. **What happens when you ring.** Four steps along a copper pipe.
+7. **These two didn't forget.** Google reviews, word for word.
+8. **Do you know where yours is?** Where to look for your stopcock, and a card with the emergency numbers to print and stick on the fridge.
+9. **How far are you from Mallow?** Type a town, see it on the map.
+10. **Fair questions.**
+11. **Can't talk? Text it.** Writes a text on the visitor's own phone. Nothing is sent to or stored by the site.
 
 ## What's in it
 
 ```
 index.html              the page and all the words
 css/styles.css          all styles
-js/config.js            phone, WhatsApp, hours, switches (edit this one)
-js/main.js              stopcock and water, problem checker, sounds, stain, map, text builder
+js/config.js            phone, WhatsApp, hours, Google rating, switches (edit this one)
+js/main.js              stopcock and water, problem checker, sounds, power flush, stain, map, text builder
 assets/                 pictures, fonts, favicon, share image
 docs/research.md        what we know about the business and where it came from
 tools/stop.py           the stopcock picture and the turning handle (Blender)
+tools/flush.py          the cut-open radiator, before and after (Blender)
 tools/scenes.py         the rooms in the other pictures (Blender)
 tools/ceiling.py        the bare ceiling
 tools/stains.py         the ceiling stains, including Kerry
